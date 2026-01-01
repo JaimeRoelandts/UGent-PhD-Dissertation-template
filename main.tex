@@ -1,0 +1,158 @@
+\documentclass[
+  twoside,
+  outerpages,         % or noouterpages
+  cover,              % or nocover
+  titlepages,         % or notitlepages
+  coverPrinterMargins, % or nocoverPrinterMargins
+  coverGuideLines,    % or nocoverGuideLines
+]{ugent-thesis}
+
+% ================== Font Setup ==================
+% Use UGent Panno Text font via fontspec
+% Before using the UGent font, please do the following:
+% 1. download the Font from the intranet: https://ugentbe.sharepoint.com/sites/intranet-communicatie/SitePages/en/corporate-design.aspx#font-%e2%80%98ugent-panno-text%e2%80%99
+% 2. Extract the zip, and put the truetype folder inside the Fonts folder. (To obtain the tree: Fonts/truetype/*.ttf)
+% 3. Uncomment the code block below.
+% 4. Normally the ugent-thesis package should pick-up the font automatically, and apply it on the self-generated cover and titlepages
+\usepackage{fontspec}
+% \newfontfamily{\UGentPannoText}{UGentPannoText}[
+%   Path = Fonts/truetype/,
+%   Extension = .ttf,
+%   UprightFont = *-Normal,
+%   BoldFont    = *-SemiBold,
+% ]
+% \setUGentFont{\UGentPannoText}
+
+% ================== Language & Localization ==================
+% Multilingual support + smart quotes + locale settings
+\usepackage[english,dutch]{babel}
+\usepackage{csquotes}
+\usepackage[lang-warn=false,locales={en-BE}]{datatool-base}
+
+% ================== Glossaries & Acronyms ==================
+% Glossary and acronym management with custom style
+\usepackage[acronym, toc, automake]{glossaries}
+\usepackage{glossaries-extra}
+\setabbreviationstyle[acronym]{long-short}
+\newglossarystyle{modlong}{%
+  \setglossarystyle{long}
+  \renewcommand{\glossarypreamble}{\setlength{\LTleft}{0pt}}
+  \renewcommand* {\glsnamefont}[1]{\textbf{##1}}%
+  \renewcommand{\arraystretch}{1.5}
+}
+\input{Misc/abbreviations}
+
+% ================== Bibliography Setup ==================
+% BibLaTeX with IEEE style and biber backend
+\usepackage[backend=biber,style=ieee,sorting=nyt,minnames=999,maxnames=999,dashed=true,sortcites=true]{biblatex}
+\DeclareSourcemap{
+  \maps[datatype = bibtex]{
+    \map{
+      \step[notfield = keywords, final] %If keyword field is not set proceed
+      \step[fieldsource = doi, final] %If DOI field is set proceed
+      \step[fieldset = url, null] % Make url null
+    }
+    \map{
+      \step[fieldsource = keywords, notmatch = \regexp{\bprimary\b}, final] %If keyword exist and is not set to "primary" proceed
+      \step[fieldsource = doi, final] %if DOI field is set proceed
+      \step[fieldset = url, null] % Set url to null
+    }
+  }
+}
+\addbibresource{Misc/bibliography.bib}
+\DeclareFieldFormat{titlecase}{#1}
+\DeclareFieldFormat{sentencecase}{#1}
+
+% ================== Book Metadata ==================
+\title{Sustainable Acceleration of Irregular Applications on Low-Power Processors}
+\dutchtitle{Duurzame optimalisatie van irreguliere applicaties op laagvermogenprocessoren}
+\author{Jaime Roelandts}
+\degree{Doctor of Computer Science Engineering}
+\pubMonth{March}
+\pubYear{2026}
+\department{Electronics and Information Systems}
+\faculty{Engineering and Architecture}
+\university{Ghent University}
+\supervisorLabel{Supervisors}
+\affiliation{A}{Department of Electronics and Information Systems\\
+Faculty of Engineering and Architecture, Ghent University}
+\affiliation{B}{Department of Electrical Engineering Eindhoven\\
+University of Technology (The Netherlands)}
+
+% Add supervisors; tag each with a comma-separated list of keys
+\supervisor[A]{Prof.~Lieven Eeckhout, PhD}
+\supervisor[A,B]{Prof.~Ajeya Naithani, PhD}
+
+\committeechair{%
+  Prof.~Filip De Turk, PhD, Ghent University
+}
+\committeemembers{%
+  Prof.~Koen De Bosschere, PhD, Ghent University\\
+  Prof.~Bart Dhoedt, PhD, Ghent University\\
+  Prof.~Koji Inoue, PhD, Kyushu University, Japan\\
+  Prof.~Timothy M. Jones, PhD, University of Cambridge, United Kingdom\\
+  Arindam Mallik, PhD, imec\\
+}
+\committeesupervisors{
+  Prof.~Lieven Eeckhout, PhD, Ghent University\\
+  Prof.~Ajeya Naithani, PhD, Eindhoven University of Technology, The Netherlands\\
+}
+\setisbn{978-94-000-0000-0}
+\setnur{980, 987}
+\setlegaldepot{D/2025/0000/00}
+
+\coverAbstractImage{Figures/Background.png}
+\makeatletter
+\coverBackText{\@title}
+\makeatother
+
+% Optional: Use plato PDF instead of self-generated files
+% Please upload the PDFs in the "Plato" directory first, before refering to them.
+% \coverpdf{Plato/plato_cover.pdf} % or omit to use native LaTeX layout
+% \titlepagespdf{Plato/plato_title_pages.pdf} % or omit to use native LaTeX layout
+
+% ================== Start Document itself ==================
+\begin{document}
+\selectlanguage{english}
+\makecover
+\UGentBlankDoublePage
+
+\frontmatter
+\maketitlepages
+\cleardoublepage
+
+\phantomsection
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents
+
+\input{Chapters/Frontmatter/Acknowledgments}
+
+\glsresetall
+\input{Chapters/Frontmatter/Summary}
+\input{Chapters/Frontmatter/Samenvatting}
+\glsresetall
+
+\glsunsetall
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
+
+\printglossary[title={List of Abbreviations}, type=\acronymtype, style=modlong, nogroupskip, nonumberlist]
+
+\mainmatter
+\glsresetall
+\input{Chapters/Mainmatter/Introduction}
+\input{Chapters/Mainmatter/Conclusion}
+
+\cleardoublepage
+\printbibliography[heading=bibintoc]
+
+\cleardoublepage %wrap-up last text until left page
+\UGentBlankDoublePage
+\end{document}

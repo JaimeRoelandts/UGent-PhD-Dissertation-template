@@ -1,0 +1,318 @@
+% =====================================================================
+% ugent-thesis-frontmatter.sty — Logic for cover + blank + title pages
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ugent-thesis-frontmatter}[2025/12/13 v1.5 UGent front matter logic]
+
+% \RequirePackage{geometry}
+\RequirePackage{graphicx}
+\RequirePackage{pdfpages}
+\RequirePackage{hyperref}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,positioning,patterns,matrix}
+
+% --- Helpers ----------------------------------------------------------
+\newcounter{blankpages}
+\setcounter{blankpages}{0}
+
+\newcommand{\UGentBlankDoublePage}{
+    \clearpage
+    \begingroup
+      \pagestyle{empty}
+      \stepcounter{blankpages} % increment counter
+      \renewcommand{\thepage}{BLANK-\arabic{blankpages}} % custom page label
+      \null
+      \hypersetup{pageanchor=false}%
+      \clearpage
+      \stepcounter{blankpages} % increment again for second blank page
+      \renewcommand{\thepage}{BLANK-\arabic{blankpages}}
+      \null
+      \hypersetup{pageanchor=false}%
+      \clearpage
+    \endgroup
+}
+
+\newcommand{\UGentPrintDepartment}{%
+  \if\relax\detokenize{\@department}\relax\else
+    Department of \@department\\%
+  \fi
+}
+\newcommand{\UGentPrintFacultyUniversity}{%
+  \if\relax\detokenize{\@faculty}\relax
+    \if\relax\detokenize{\@university}\relax\else \@university\fi
+  \else
+    Faculty of \@faculty%
+    \if\relax\detokenize{\@university}\relax\else, \ \@university\fi
+  \fi
+}
+
+\input{ugent-thesis/front-page-dimensions}
+\input{ugent-thesis/ugent-supervisor-block}
+
+\newcommand{\UGentFrontPage}[1][black]{
+    % =================== FRONT: Content (use positioning correctly) ===================
+    \tikzset{
+        every node/.style={inner sep=0mm, outer sep=0mm,color=#1},
+        fronttext/.style = {text=#1, align=left, text width=\InnerFrontW}
+    }
+    
+    % Title (left-aligned)
+    \node[fronttext, anchor=north west] (Title) at (InnerTL)
+      {\hyphenpenalty=10000 \exhyphenpenalty=10000 \fontsize{\TitleSize}{\TitleBaselineSkip}\selectfont \textbf{\@title}\par};
+      
+    % Publication date
+    \node[fronttext, anchor=south west] (PubDate) at (InnerBL)
+      {\fontsize{\BodySize}{\BodyBaselineSkip}\selectfont \@pubMonth{} \@pubYear\par};
+    
+    % Second node: Affiliation matrix (with proper column widths)
+    \node[matrix, 
+          matrix of nodes, 
+          above=\VGap of PubDate.north west, anchor=south west,
+          nodes={right, anchor=north west},
+          % Set column 1 to fixed width, column 2 to left-aligned
+          column 1/.style={inner sep=0pt},
+          column 2/.style={text width=\InnerFrontW-5mm},
+          column sep=5mm,
+          row sep=2mm,
+          ampersand replacement=\&] (AffiliationMatrix) 
+    {
+      \AffiliationMatrix
+    };
+      
+    % First node: Supervisor header (full width)
+    \node[fronttext, above=2mm of AffiliationMatrix.north west, anchor=south west] (SupervisorHeader) 
+        {\SupervisorsHeader};
+        
+    % Supervisors label (left)
+    % \node[fronttext, above=\VGap of SupPeople.north west, anchor=south west] (SupLabel)
+    \node[fronttext, above=\VGap of SupervisorHeader.north west, anchor=south west] (SupLabel)
+      {\fontsize{\BodySize}{\BodyBaselineSkip}\selectfont \@supervisorLabel\par};
+    
+    % Degree line (left), below Author
+    \node[fronttext, above=\VGap of SupLabel.north west, anchor=south west] (Degree)
+      {\fontsize{\BodySize}{\BodyBaselineSkip}\selectfont Doctoral dissertation submitted to obtain the academic degree of\\\@degree\par};
+      
+    % Author (right-aligned), placed between title and degree
+    \node[fronttext, align=right, anchor=east] at ({$(Title.south)!0.5!(Degree.north)$} -| InnerTR)
+      (Author)
+      {\fontsize{\AuthorSize}{\AuthorBaselineSkip}\selectfont \textbf{\@author}\par};
+     
+    % =================== FRONT: Logos (aligned to inner left edge) ===================
+    % FEA logo: top band center (y=22.5cm), left aligned to inner text edge
+    \node[anchor=north west] at (FacultyPos)
+      {\includegraphics[trim={7.5mm 7.442mm 10.284mm 7.443mm},clip,height=10mm]{\@facultylogo}};
+      
+    % UGent logo: bottom band center (y=2cm), left aligned to inner text edge
+    \node[anchor=south west] at (UgentPos)
+      {\includegraphics[trim={7.404mm 7.442mm 10.71mm 5.705mm},clip,height=22mm]{\@ugentlogo}};
+}
+
+\usepackage{iftex}
+
+\newcommand{\Cover}{%
+    \clearpage
+    % Save and set PDF dimensions based on engine
+    \ifPDFTeX
+        \edef\hmm{\pdfpagewidth=\the\pdfpagewidth\pdfpageheight=\the\pdfpageheight\relax}
+        \pdfpagewidth=\TotalW
+        \pdfpageheight=\TotalH
+    \else\ifLuaTeX
+        \edef\hmm{\pagewidth=\the\pagewidth\pageheight=\the\pageheight\relax}
+        \pagewidth=\TotalW
+        \pageheight=\TotalH
+    \else\ifXeTeX
+        \edef\hmm{\pdfpagewidth=\the\pdfpagewidth\pdfpageheight=\the\pdfpageheight\relax}
+        \pdfpagewidth=\TotalW
+        \pdfpageheight=\TotalH
+    \fi\fi\fi
+    % \newgeometry{paperwidth=\TotalW,paperheight=\TotalH,margin=0cm}
+    \newgeometry{margin=0cm}
+    \thispagestyle{empty}
+    \addtocounter{page}{-1}%Avoid creating new page after the cover
+    \pdfbookmark[0]{Cover}{cover}
+    % Drawing cover
+    {
+    \ugentfont
+    \begin{tikzpicture}[remember picture, overlay]
+        \begin{scope}[shift={($(current page.south west) + (\printerMargins,\printerMargins)$)}]
+        \ifx\@coverAbstractImage\@empty\else
+            \node[inner sep=0] at (\SpineX + 0.5\SpineW,\BotWhiteBand + 0.5\YIllusTop - 0.5\BotWhiteBand)
+              {\includegraphics[height=\dimexpr \YIllusTop - \YTextBot\relax, keepaspectratio]{\@coverAbstractImage}};
+        \fi
+        
+        \fill[ugentblue]
+          (\TextBoxX,\TextBoxY)
+          rectangle
+          ++(\TextBoxW,\TextBoxH);
+        
+        % Compute inner text area anchors
+        \path
+          coordinate (FacultyPos) at ($(\FrontX+\LeftFrontPad,\PanelH - 10mm)$)
+          coordinate (UgentPos) at ($(\FrontX+\LeftFrontPad, \BottomPad)$)
+          coordinate (InnerTL) at ($(\FrontX+\LeftFrontPad,\BotWhiteBand+\TextBoxH-\Pad)$)
+          coordinate (InnerTR) at ($ (InnerTL) + (\InnerFrontW,0)$)
+          coordinate (InnerBL) at ($(\FrontX+\LeftFrontPad,\BotWhiteBand+\Pad)$);
+        \UGentFrontPage[white]{}
+        
+        % =================== SPINE ===================
+        % Spine text (reads with front cover on top)
+        \node[rotate=-90, anchor=west, text=white]
+          at (\SpineX + .5\SpineW, \YTextTop - \Pad)
+          {\fontsize{\SpineSize}{\SpineBaselineSkip}\selectfont \@author - doctoral dissertation\par};
+          
+        % Publication year in top white band, right edge of spine
+        \node[rotate=-90, anchor=east, text=ugentblue]
+          at (\SpineX + .5\SpineW, \BottomPad)
+          {\fontsize{\SpineSize}{\SpineBaselineSkip}\selectfont \@pubYear\par};
+          
+        % =================== BACK ===================
+        \newlength\BackBoxX
+        \setlength\BackBoxX{\dimexpr \BackX + \PanelW - \TextBoxBackW\relax}
+        
+        \ifx\@coverBackText\@empty\else
+            \node[rotate=90, transform shape, anchor=north west, text=white, align=left, text width=\InnerH]
+            at (\BackBoxX + \Pad, \YTextBot + \Pad) 
+            {\fontsize{\BackFontSize}{\BackBaselineSkip}\selectfont \@coverBackText\par};
+        \fi
+        
+        % =================== GUIDE LINES ===================
+        \ifugent@coverGuideLines
+            % Light dotted lines to indicate spine boundaries (for visual aid only)
+            \draw[densely dotted, line width=0.4pt, color=black!30]
+              (\SpineX,0) -- (\SpineX,\PanelH); % left edge of spine
+            
+            \draw[densely dotted, line width=0.4pt, color=black!30]
+              (\SpineX+\SpineW,0) -- (\SpineX+\SpineW,\PanelH); % right edge of spine
+             
+            \draw[densely dotted, line width=0.4pt, color=black!30]
+              (0,0) rectangle (2\PanelW+\SpineW, \PanelH);
+        \fi
+
+        \end{scope}
+    \end{tikzpicture}
+    }
+    
+    \clearpage
+    \restoregeometry
+    \hmm
+}
+
+\newcommand{\UGentNativeTitlePages}{%
+  %% First page like the cover
+  \begin{titlepage}
+  \thispagestyle{empty}
+  \pdfbookmark[0]{Titlepage}{Titlepage}
+  {
+  \ugentfont % activate Panno
+
+  \begin{tikzpicture}[remember picture, overlay]
+  \begin{scope}[shift={(current page.south west)}]
+  \path
+    coordinate (FacultyPos) at ($(\LeftFrontPad,\PanelH - 10mm)$)
+    coordinate (UgentPos) at ($(\LeftFrontPad, \BottomPad)$)
+    coordinate (InnerTL) at ($(\LeftFrontPad,\BotWhiteBand+\TextBoxH-\Pad)$)
+    coordinate (InnerTR) at ($ (InnerTL) + (\InnerFrontW,0)$)
+    coordinate (InnerBL) at ($(\LeftFrontPad,\BotWhiteBand+\Pad)$);
+      
+  \UGentFrontPage{}
+  \end{scope}
+  \end{tikzpicture}
+  }
+  \end{titlepage}
+  \clearpage
+  
+  %% Second page: ISBN, NUR, Legal depot
+  \thispagestyle{empty}
+  \pdfbookmark[0]{ISBN}{ISBN}
+  \begin{tikzpicture}[remember picture, overlay]
+  \begin{scope}[shift={(current page.south west)}]
+  \node[anchor=north west, text width=\InnerFrontW, align=left] at (\LeftFrontPad,\PanelH - 181.5mm) 
+    {\ugentfont
+     ISBN \@isbn\\
+     NUR \@nur\\
+     Legal depot: \@legaldepot
+     };
+  \end{scope}
+  \end{tikzpicture}
+  \clearpage
+  
+  %% Third page: Members of examination board
+  \thispagestyle{empty}
+  {
+  \ugentfont
+  \pdfbookmark[0]{Members of the Examination Board}{Members}
+  \begin{tikzpicture}[remember picture, overlay]
+  \tikzset{
+    every node/.style={inner sep=0mm, outer sep=0mm},
+    fronttext/.style = {text=black, align=left, text width=\InnerFrontW}
+  }
+  \begin{scope}[shift={(current page.south west)}]
+  
+  \node[fronttext, anchor=south west] at (20mm, \PanelH - 60mm) {\fontsize{\MemberTitleSize}{\MemberTitleBaselineSkip}\selectfont \textbf{Members of the Examination Board}};
+  
+  \node[fronttext, anchor=south west] at (20mm, \PanelH - 80mm) (chairTitle) {\fontsize{\TitleSize}{\TitleBaselineSkip}\selectfont \textbf{Chair}};
+  \node[fronttext, anchor=north west] at ($(chairTitle.south west) +(10mm,-6.2mm)$) {\@committeechair};
+  
+  \node[fronttext, anchor=south west] at (20mm, \PanelH - 105mm) (votingTitle) {\fontsize{\TitleSize}{\TitleBaselineSkip}\selectfont \textbf{Other members entitled to vote}};
+  \node[fronttext, anchor=north west] at ($(votingTitle.south west) +(10mm,-6.2mm)$) {\@committeemembers};
+  
+  \node[fronttext, anchor=south west] at (20mm, \PanelH - 150mm) (supervisorTitle) {\fontsize{\TitleSize}{\TitleBaselineSkip}\selectfont \textbf{Supervisors}};
+  \node[fronttext, anchor=north west] at ($(supervisorTitle.south west) +(10mm,-6.2mm)$) {\@committeesupervisors};
+  
+  \end{scope}
+  \end{tikzpicture}
+  }
+  \clearpage
+  
+  %% Fourth page: empty
+  \thispagestyle{empty}
+  \null
+
+  \clearpage
+}
+
+\newcommand{\UGentMakeCover}{%
+  % 0) External cover (optional)
+  \pagenumbering{gobble}
+  \renewcommand{\thepage}{COVER}
+  \ifugent@cover
+    \ifx\@coverpdf\@empty
+      \Cover
+    \else
+      \pagenumbering{gobble}%
+      \renewcommand{\thepage}{COVER}%
+      \includepdf[pages=1,fitpaper=true,pagecommand={%
+        \thispagestyle{empty}%
+        \addtocounter{page}{-1}% avoid extra blank after cover
+        \pdfbookmark[0]{Cover}{cover}%
+      }]{\@coverpdf}%
+    \fi
+  \fi
+}
+
+\newcommand{\UGentMakeTitlePages}{%
+  \ifugent@titlepages
+    \ifx\@titlepagespdf\@empty
+      % Native LaTeX version (from your spec)
+      \UGentNativeTitlePages
+    \else
+      % External 4-page PDF
+      \includepdf[pages=-,fitpaper=true]{\@titlepagespdf}
+    \fi
+  \else
+    % Skipping the 4 title pages: preserve downstream pagination
+    \addtocounter{page}{4}%
+  \fi
+}
+
+
+% --- Main orchestrator ------------------------------------------------
+\newcommand{\UGentMakeOuterPages}{%
+  \UGentMakeCover
+
+  \UGentBlankDoublePage
+  
+  \frontmatter
+  
+  \UGentMakeTitlePages
+}

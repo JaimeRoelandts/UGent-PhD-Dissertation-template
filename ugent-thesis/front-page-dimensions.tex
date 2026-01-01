@@ -1,0 +1,96 @@
+%%%% USER Set-able
+\newcounter{numberpages}    \setcounter{numberpages}{170}
+\newcounter{extrapages}     \setcounter{extrapages}{30} %This is a safe buffer between the private defence, and the final version. Set this to 0 for the final width of the cover.
+\newlength\TextBoxBackW     \setlength\TextBoxBackW{35mm}
+
+% Vertical gap between elements inside the blue box
+\newlength\VGap \setlength\VGap{7mm}
+
+% -------- Colors per UGent/FEA guideline --------
+\definecolor{ugentblue}{cmyk}{1,.4,0,0}
+\definecolor{feaaccent}{cmyk}{.49,.13,0,0}
+
+% =================== Spread geometry ===================
+% Trimmed panel sizes
+\newlength\PanelW           \setlength\PanelW{160mm}   % width of back/front
+\newlength\PanelH           \setlength\PanelH{240mm}   % height
+\newlength\printerMargins
+\ifugent@coverPrinterMargins
+    \setlength\printerMargins{5mm}
+\else
+    \setlength\printerMargins{0mm}
+\fi
+\newlength\PaperThick       \setlength\PaperThick{0.06mm}
+\newlength\SpineW
+\setlength\SpineW{\dimexpr \numexpr\value{numberpages}+\value{extrapages}\relax\PaperThick\relax}
+
+% Derived
+\newlength\TotalW      \setlength\TotalW{\dimexpr 2\PanelW + \SpineW + 2\printerMargins\relax}
+\newlength\TotalH       \setlength{\TotalH}{\dimexpr \PanelH + 2\printerMargins\relax}
+
+% X-origins of each panel
+\newlength\BackX        \setlength\BackX{0mm}
+\newlength\SpineX       \setlength\SpineX{\dimexpr \PanelW + \BackX\relax}
+\newlength\FrontX       \setlength\FrontX{\dimexpr \PanelW + \SpineW\relax}
+
+% Vertical “bands”
+\newlength\TopWhiteBand \setlength{\TopWhiteBand}{30mm}
+\newlength\BotWhiteBand \setlength{\BotWhiteBand}{40mm}
+\newlength\TopBoxDist   \setlength{\TopBoxDist}{60mm}
+
+% Calculate the y-coordinates
+\newlength\YTop         \setlength\YTop{\PanelH}
+\newlength\YIllusTop    \setlength\YIllusTop{\dimexpr \YTop - \TopWhiteBand\relax}
+\newlength\YTextTop     \setlength\YTextTop{\dimexpr \YIllusTop - \TopBoxDist\relax}
+\newlength\YTextBot     \setlength\YTextBot{\BotWhiteBand}
+
+% Horizontal distances
+\newlength\TextBoxRightOffset   \setlength{\TextBoxRightOffset}{37mm}
+
+\newlength\TextBoxW    \setlength\TextBoxW{\dimexpr \TextBoxBackW + \SpineW + \PanelW - \TextBoxRightOffset\relax}
+\newlength\TextBoxH    \setlength\TextBoxH{\dimexpr \PanelH - \BotWhiteBand - \TopWhiteBand - \TopBoxDist\relax}
+
+% Define bottom left corner of blue box
+\newlength\TextBoxX    \setlength\TextBoxX{\dimexpr \PanelW - \TextBoxBackW}
+\newlength\TextBoxY    \setlength\TextBoxY{\BotWhiteBand}
+
+% Inner padding inside the blue box
+\newlength\LeftFrontPad         \setlength{\LeftFrontPad}{10mm}
+\newlength\Pad                  \setlength{\Pad}{5mm}
+\newlength\InnerH               \setlength{\InnerH}{\dimexpr \TextBoxH - 2\Pad\relax} %for text wrapping
+\newlength\InnerFrontLeftX      \setlength{\InnerFrontLeftX}{\dimexpr \FrontX + \LeftFrontPad \relax}
+\newlength\InnerFrontRightX     \setlength{\InnerFrontRightX}{\dimexpr \FrontX + \PanelW - \TextBoxRightOffset - \Pad \relax}
+\newlength\InnerFrontW          \setlength{\InnerFrontW}{\dimexpr \InnerFrontRightX - \InnerFrontLeftX \relax}
+
+% Bottom padding for logos
+\newlength\BottomPad            \setlength{\BottomPad}{10mm}
+
+\newlength{\TitleSize}
+\setlength{\TitleSize}{12pt}
+\newlength{\TitleBaselineSkip}
+\setlength{\TitleBaselineSkip}{1.2\TitleSize}
+
+\newlength{\AuthorSize}
+\setlength{\AuthorSize}{12pt}
+\newlength{\AuthorBaselineSkip}
+\setlength{\AuthorBaselineSkip}{1.2\AuthorSize}
+
+\newlength{\BodySize}
+\setlength{\BodySize}{10pt}
+\newlength{\BodyBaselineSkip}
+\setlength{\BodyBaselineSkip}{1.2\BodySize}
+
+\newlength{\SpineSize}
+\setlength{\SpineSize}{12pt}
+\newlength{\SpineBaselineSkip}
+\setlength{\SpineBaselineSkip}{1.2\SpineSize}
+
+\newlength{\BackFontSize}
+\setlength{\BackFontSize}{12pt}
+\newlength{\BackBaselineSkip}
+\setlength{\BackBaselineSkip}{1.2\SpineSize}
+
+\newlength{\MemberTitleSize}
+\setlength{\MemberTitleSize}{14pt}
+\newlength{\MemberTitleBaselineSkip}
+\setlength{\MemberTitleBaselineSkip}{1.2\MemberTitleSize}

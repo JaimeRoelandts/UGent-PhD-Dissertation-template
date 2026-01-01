@@ -1,0 +1,38 @@
+% =====================================================================
+% ugent-thesis-brand.sty — Branding defaults and storage
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ugent-thesis-brand}[2025/12/13 v1.5 UGent branding defaults]
+
+% Shared storage (defaults). Users override via public setters.
+\def\@coverpdf{}              % path to external cover PDF
+\def\@titlepagespdf{}         % path to external 4-page title PDF (if any)
+
+\def\@dutchtitle{}
+\def\@degree{Doctor of Computer Science Engineering}
+\def\@pubMonth{}
+\def\@pubYear{}
+\def\@university{Ghent University}
+\def\@faculty{}
+\def\@department{}
+\def\@supervisorLabel{Supervisor}
+\def\@supervisors{}
+
+\def\@committeechair{}
+\def\@committeemembers{}
+\def\@committeesupervisors{}
+
+\def\@isbn{null}
+\def\@nur{null}
+\def\@legaldepot{null}
+
+% Logos (prefer PDF/PNG for pdflatex; XeLaTeX/LuaLaTeX handle both)
+\def\@facultylogo{ugent-thesis/Figures/icon_UGent_EA_EN_CMYK_color.eps}
+\def\@ugentlogo{ugent-thesis/Figures/logo_UGent_EN_CMYK_color.eps}
+
+\def\@coverAbstractImage{}
+\def\@coverBackText{}
+
+% Corporate font hook. The main document can do:
+% \newfontfamily{\ugentfont}{UGentPannoText}[...]
+\providecommand{\ugentfont}{\sffamily}

@@ -1,0 +1,7 @@
+\chapter{Introduction}\label{chapter:Introduction}
+%%% Add introduction here
+
+You can make use of the the glossaries package to automatically generated the list of abbreviations and to detect when it was first used. To reference an abbreviation just use the gls command like so: \gls{LCA}. Because it was the first reference of \gls{LCA} it will expand in its full form, while the second reference is only in its short-form. You can also use a plural form with \glspl{LCA} or force a capital letter for the first word with \Gls{LCA} or everything in capitalization with \GLS{LCA}. All commands can be combined, for example \GLSpl{LCA}. Special plurals like \glspl{GHG} can also be defined. To force the full form you can use \glsxtrfull{LCA}, the short form: \glsxtrshort{LCA} and for the long form: \glsxtrlong{LCA}.
+Be aware, in sections/subsections/titles etc... please use \Glsfmtshort{LCA} instead or \Glsfmtlong{LCA}, otherwise you'll get warnings. You can find more information about the glossaries package here~\cite{Talbot,Talbot-extra}.
+
+For the citation, I am using the bib\LaTeX package, a modern version of the bibtex package. It is currently configured to work as the IEEEtran model. You can write citations as followed~\cite{10.1109/MICRO61859.2024.00101,11029128,11025183}. The package also allows you to do in-text citation.

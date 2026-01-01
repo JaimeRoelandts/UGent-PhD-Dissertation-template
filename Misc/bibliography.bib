@@ -1,0 +1,55 @@
+@INPROCEEDINGS {10.1109/MICRO61859.2024.00101,
+    author = {Roelandts, Jaime and Naithani, Ajeya and Ainsworth, Sam and Jones, Timothy M. and Eeckhout, Lieven},
+    booktitle = {2024 57th IEEE/ACM International Symposium on Microarchitecture (MICRO) },
+    title = {{Scalar Vector Runahead}},
+    year = {2024},
+    volume = {},
+    ISSN = {},
+    pages = {1367-1381},
+    abstract = {Modern graph and database processing typically takes place on high-end servers in data centers. However, with growing concerns of data privacy, trustworthiness, and all-time connectivity, there has been a shift toward increased analytics processing on edge devices such as mobile phones. In an ideal scenario, we would run these applications on the energy-efficient in-order cores available in these systems rather than the power-hungry out-of-order cores. However, these applications typically feature an extremely low computation-to-communication ratio and irregular memory accesses, meaning their performance is memory-bound, and out-of-order cores provide significant performance advantages over their in-order counterparts. Although prior work on Vector Runahead has substantially improved the performance of graph applications on very large out-of-order cores, it incurs high complexity and power consumption, so is unsuitable for energy-efficient in-order processors. Scalar Vector Runahead (SVR) extracts high memory-level parallelism on simple in-order cores by piggybacking on existing instructions executed on the processor leading to future irregular memory accesses. SVR executes multiple transient, independent, parallel instances of memory accesses and their chains initiated from different values of a predicted induction variable to move mutually independent memory accesses next to each other to hide dependent stalls. With a hardware overhead of only 2 KiB, SVR delivers $\mathbf{3.2}\times$ higher performance than a baseline 3-wide in-order core, and $\mathbf{1.3}\times$ higher performance than a full out-of-order core, while halving energy consumption. Increasing the overhead to 9 KiB to account for a larger register file, SVR can extend the speedup relative to an out-of-order core to $\mathbf{1.7}\times$.},
+    keywords = {Out of order;Microarchitecture;Databases;Prefetching;Parallel processing;Vectors;Energy efficiency;Registers;Servers;Transient analysis},
+    doi = {10.1109/MICRO61859.2024.00101},
+    url = {https://doi.org/10.1109/MICRO61859.2024.00101},
+    publisher = {IEEE Computer Society},
+    address = {Los Alamitos, CA, USA},
+    month =11
+}
+
+@ARTICLE{11029128,
+    author={Roelandts, Jaime and Naithani, Ajeya and Ainsworth, Sam and Jones, Timothy M. and Eeckhout, Lieven},
+    journal={IEEE Micro}, 
+    title={Scalar Vector Runahead: Removing the Shackles of Indirect Memory Chains on In-Order Cores}, 
+    year={2025},
+    volume={45},
+    number={4},
+    pages={72-78},
+    keywords={Registers;Prefetching;Out of order;Detectors;Optimization;Microarchitecture;Training;Hardware;Program processors;Memory management;Energy consumption},
+    abstract={Modern processors often face the memory wall as a significant bottleneck, a problem that becomes particularly severe when using stall-on-use in-order cores. Despite this limitation, there is growing demand for energy-efficient in-order cores due to privacy and sustainability concerns. Scalar Vector Runahead (SVR)1 provides an elegant solution by extracting high memory-level parallelism through piggybacking on existing instructions executed on the processor that lead to future irregular memory accesses. SVR speculatively executes multiple transient, independent, parallel instances of memory accesses and their instruction chains, by initiating memory accesses from many different values of a predicted induction variable. This approach moves mutually independent memory accesses next to each other to hide dependent stalls. With a hardware overhead of only 2 KiB and without the need for hardware vector extensions, SVR delivers 3.2× higher performance than a baseline 3-wide in-order core inspired by an Arm Cortex A510, and 1.3× higher performance than a full out-of-order core, while halving energy consumption.},
+    keywords={Registers;Prefetching;Vectors;Out of order;Detectors;Optimization;Microarchitecture;Training;Pipelines;Hardware},
+    doi={10.1109/MM.2025.3577524},
+    url={https://doi.org/10.1109/MM.2025.3577524},
+    ISSN={1937-4143},
+    month={},
+}
+
+@ARTICLE{11025183,
+    author={Roelandts, Jaime and Naithani, Ajeya and Eeckhout, Lieven},
+    journal={IEEE Computer Architecture Letters},
+    title={{The Architectural Sustainability Indicator}},
+    year={2025},
+    volume={24},
+    number={02},
+    ISSN={1556-6064},
+    pages={205-208},
+    abstract={Computing devices are responsible for a significant fraction of the world’s total carbon footprint. Designing sustainable systems is a challenging endeavor because of the huge design space, the complex objective function, and the inherent data uncertainty. To make matters worse, a design that seems sustainable at first, might turn out to not be when taking rebound effects into account. In this paper, we propose the Architectural Sustainability Indicator (ASI), a novel metric to assess the sustainability of a given design and determine whether it is strongly, weakly, or unsustainable. ASI provides insight and hints for turning unsustainable and weakly sustainable design points into strongly sustainable ones that are robust against potential rebound effects. A case study illustrates how ASI steers Scalar Vector Runahead, a weakly sustainable hardware prefetching technique, into a strongly sustainable one while offering a 3.2× performance boost.},
+    keywords={Sustainable development;Vectors;Carbon footprint;Prefetching;Power demand;Hardware;Computational modeling;Registers;Global warming;Uncertainty},
+    doi={10.1109/LCA.2025.3576891},
+    url = {https://doi.org/10.1109/LCA.2025.3576891},
+    publisher={IEEE Computer Society},
+    address={Los Alamitos, CA, USA},
+    month=7
+}
+
+@misc{Talbot, title={Glossaries – create glossaries and lists of acronyms}, url={https://ctan.org/pkg/glossaries}, journal={CTAN}, author={Talbot, Nicola}}
+
+@misc{Talbot-extra, title={Glossaries-extra – an extension to the glossaries package}, url={https://ctan.org/pkg/glossaries-extra}, journal={CTAN}, author={Talbot, Nicola}} 

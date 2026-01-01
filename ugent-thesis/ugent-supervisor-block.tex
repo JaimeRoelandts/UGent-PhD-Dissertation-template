@@ -1,0 +1,158 @@
+% =======================
+% Supervisors + Affiliation registry (robust + global writes)
+% =======================
+\usepackage{xparse}
+\usepackage{expl3}
+\RequirePackage{tikz}
+\usetikzlibrary{matrix}
+
+\ExplSyntaxOn
+% Global data stores
+\prop_new:N \g_ugent_aff_text_prop     % key -> affiliation text
+\prop_new:N \g_ugent_aff_index_prop    % key -> 1..N (order index)
+\seq_new:N  \g_ugent_aff_order_seq     % keys in order defined
+
+\seq_new:N  \g_ugent_sup_names_seq     % supervisor names
+\seq_new:N  \g_ugent_sup_keys_seq      % supervisor keylists (comma-separated)
+\int_new:N  \g_ugent_aff_count_int
+
+% Local variables
+\int_new:N  \l_cnt_int
+\int_new:N  \l_i_int
+\tl_new:N   \l_out_tl
+\tl_new:N   \l_name_tl
+\tl_new:N   \l_keys_tl
+\tl_new:N   \l_aff_tl
+\seq_new:N  \l_used_keys_seq
+\tl_new:N   \l_ugent_aff_matrix_tl
+
+% --- Define / update affiliation: \affiliation{Key}{Text}
+\cs_new_protected:Npn \ugent_affiliation_define:nn #1#2
+{
+  % If key is new, assign next index, store key in order
+  \prop_if_in:NnF \g_ugent_aff_index_prop {#1}
+  {
+    \int_incr:N \g_ugent_aff_count_int
+    \prop_gput:Nnx \g_ugent_aff_index_prop {#1} {\int_use:N \g_ugent_aff_count_int}
+    \seq_gput_right:Nn \g_ugent_aff_order_seq {#1}
+  }
+  % Store/overwrite the text GLOBALLY
+  \prop_gput:Nnn \g_ugent_aff_text_prop {#1} {#2}
+}
+
+\NewDocumentCommand{\affiliation}{ m m }
+{
+  \ugent_affiliation_define:nn {#1} {#2}
+}
+
+% --- Marker rendering: "*" ** *** by index
+\cs_new:Npn \ugent_aff_marker_token:n #1
+{
+  \prop_get:NnNTF \g_ugent_aff_index_prop {#1} \l_tmpa_tl
+    {
+      \int_set:Nn \l_tmpa_int { \l_tmpa_tl }
+      \tl_set:Nx \l_tmpb_tl { \prg_replicate:nn { \l_tmpa_int } {$\ast$} }
+      \tl_use:N \l_tmpb_tl
+    }
+    {??} % Unknown key
+}
+
+% Superscript wrapper for one or more keys: \affmark{A,B}
+\NewDocumentCommand{\affmark}{m}
+{
+  \group_begin:
+  \clist_set:Nn \l_tmpa_clist {#1}
+  \tl_clear:N \l_tmpa_tl
+  \clist_map_inline:Nn \l_tmpa_clist
+    { \tl_put_right:Nn \l_tmpa_tl { \ugent_aff_marker_token:n {##1}~ } }
+  \textsuperscript{\tl_use:N \l_tmpa_tl}
+  \group_end:
+}
+
+% --- Add supervisors: [keys] {Name}; warn on unknown keys
+\NewDocumentCommand{\supervisor}{ O{} m }
+{
+  \clist_set:Nn \l_tmpa_clist {#1}
+  \clist_map_inline:Nn \l_tmpa_clist
+  {
+    \prop_if_in:NnF \g_ugent_aff_index_prop {##1}
+      {
+        \PackageWarningNoLine{ugent-thesis}{Supervisor references undefined affiliation key `##1`. Define it with \string\affiliation{##1}{...}}
+      }
+  }
+  \seq_gput_right:Nn \g_ugent_sup_names_seq {#2}
+  \seq_gput_right:Nn \g_ugent_sup_keys_seq  {#1}
+}
+
+% --- Supervisor header only
+\cs_new_protected:Npn \ugent_print_supervisors_header:
+{
+  \int_set:Nn \l_cnt_int { \seq_count:N \g_ugent_sup_names_seq }
+  \int_set:Nn \l_i_int {1}
+  \tl_clear:N \l_out_tl
+  \int_while_do:nn { \l_i_int <= \l_cnt_int }
+  {
+    \tl_set:Nn \l_name_tl { \seq_item:Nn \g_ugent_sup_names_seq { \l_i_int } }
+    \tl_set:Nn \l_keys_tl { \seq_item:Nn \g_ugent_sup_keys_seq  { \l_i_int } }
+    \tl_put_right:Nx \l_out_tl
+      { \tl_use:N \l_name_tl \exp_not:N \affmark { \tl_use:N \l_keys_tl } }
+    \int_compare:nNnT { \l_i_int } < { \l_cnt_int }
+      { \tl_put_right:Nn \l_out_tl { -~ } }
+    \int_incr:N \l_i_int
+  }
+  \tl_use:N \l_out_tl
+}
+
+\NewDocumentCommand{\SupervisorsHeader}{}
+{
+  \ugent_print_supervisors_header:
+}
+
+% --- Collect affiliations for matrix
+\cs_new_protected:Npn \ugent_collect_affiliation_matrix_rows:
+{
+  \tl_clear:N \l_ugent_aff_matrix_tl
+  \seq_clear:N \l_used_keys_seq
+
+  % Collect used keys
+  \seq_map_inline:Nn \g_ugent_sup_keys_seq
+  {
+    \tl_if_empty:nF {##1}
+    {
+      \clist_set:Nn \l_tmpa_clist {##1}
+      \clist_map_inline:Nn \l_tmpa_clist
+      {
+        \seq_if_in:NnF \l_used_keys_seq {####1}
+        {
+          \seq_put_right:Nn \l_used_keys_seq {####1}
+        }
+      }
+    }
+  }
+
+  % Build matrix rows
+  \seq_map_inline:Nn \g_ugent_aff_order_seq
+  {
+    \seq_if_in:NnT \l_used_keys_seq {##1}
+    {
+      \prop_get:NnN \g_ugent_aff_text_prop {##1} \l_aff_tl
+      
+      \tl_put_right:Nx \l_ugent_aff_matrix_tl
+        {
+          \exp_not:N \ugent_aff_marker_token:n {##1}
+          \exp_not:N \&
+          {\exp_not:V \l_aff_tl}
+          \exp_not:N \\
+        }
+    }
+  }
+}
+
+% --- Public macro: emits affiliation matrix only
+\NewDocumentCommand{\AffiliationMatrix}{}
+{
+  \ugent_collect_affiliation_matrix_rows:
+  \tl_use:N \l_ugent_aff_matrix_tl
+}
+
+\ExplSyntaxOff
