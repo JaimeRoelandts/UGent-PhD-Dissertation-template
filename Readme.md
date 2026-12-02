@@ -1,6 +1,6 @@
 # UGent FEA PhD Dissertation Template (LaTeX / Overleaf)
 
-[![Open in Overleaf](https://img.shields.io/badge/Open%20in-Overleaf-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https://github.com/JaimeRoelandts/UGent-PhD-Dissertation-template/archive/refs/heads/main.zip)
+[![Open in Overleaf](https://img.shields.io/badge/Open%20in-Overleaf-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https://github.com/JaimeRoelandts/UGent-PhD-Dissertation-template/archive/refs/heads/main.zip) [![DOI](https://zenodo.org/badge/github/1194154055.svg)](https://doi.org/10.5281/zenodo.24737630)
 
 A LaTeX template for PhD dissertations at **Ghent University (Universiteit Gent, UGent)**, Faculty of Engineering and Architecture (FEA). It follows the official [FEA PhD Styleguide](https://plato.ea.ugent.be/dr/docs/ea/20251105_Styleguide_FEA_PhDs_FR24092025.pdf) and provides a ready-to-use structure with the most common chapters, front matter and back matter.
 
