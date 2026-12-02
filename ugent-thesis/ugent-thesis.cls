@@ -63,7 +63,7 @@
 \newcommand{\coverpdf}[1]{\gdef\@coverpdf{#1}}
 \newcommand{\titlepagespdf}[1]{\gdef\@titlepagespdf{#1}}
 
-\newcommand{\setUGentIcon}[1]{\gdef\@ugenticon{#1}}
+\newcommand{\setFacultyLogo}[1]{\gdef\@facultylogo{#1}}
 \newcommand{\setUGentLogo}[1]{\gdef\@ugentlogo{#1}}
 \newcommand{\setUGentFont}[1]{\renewcommand{\ugentfont}{#1}}
 
