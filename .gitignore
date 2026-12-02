@@ -1,7 +1,7 @@
 # Licensed stuff not to be included
 ugent-thesis/Figures/
 Fonts/
-
+ieee.bbx
 
 ## Core latex/pdflatex auxiliary files:
 *.aux
