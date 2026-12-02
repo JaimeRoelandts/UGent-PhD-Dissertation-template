@@ -119,6 +119,18 @@ A full dissertation with `biber`, glossaries and a cover image needs several com
 - Comment out the cover, glossary or bibliography while drafting
 - Click **Recompile from scratch** if the cache gets stuck
 
+## Optional: `ieee.bbx` workaround
+
+The template uses `biblatex` with `style=ieee`, which is included in standard TeX distributions and on Overleaf. On some setups (for example the UGent ELIS Overleaf instance) the installed version produces a compilation warning. If that happens, put the upstream style file in the root of the project, next to `main.tex`. LaTeX then uses the local copy instead of the installed one.
+
+```bash
+curl -O https://raw.githubusercontent.com/josephwright/biblatex-ieee/main/ieee.bbx
+```
+
+Or download it manually from [`biblatex-ieee`](https://github.com/josephwright/biblatex-ieee/blob/main/ieee.bbx) (Joseph Wright, [LPPL v1.3c](https://www.latex-project.org/lppl/)) and upload it to the project. On Overleaf, use **Upload** and select the file.
+
+Delete the file again if you want to go back to the installed version.
+
 ## Contributing and questions
 
 If anything is unclear or you find a bug, please [open an issue](../../issues). Pull requests are welcome.
