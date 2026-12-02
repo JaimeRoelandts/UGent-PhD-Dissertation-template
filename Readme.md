@@ -35,6 +35,59 @@ A LaTeX template for PhD dissertations at **Ghent University (Universiteit Gent,
 5. Write your chapters in `Chapters/` and add references to `Misc/bibliography.bib` <!-- adjust paths if needed -->.
 6. Compile.
 
+## Configuration
+
+Most settings are in the preamble of `main.tex`, under *Book Metadata*:
+
+| Setting | Command |
+|---|---|
+| Title (English / Dutch) | `\title{...}`, `\dutchtitle{...}` |
+| Author | `\author{...}` |
+| Degree, month, year | `\degree{...}`, `\pubMonth{...}`, `\pubYear{...}` |
+| University, faculty, department | `\university{...}`, `\faculty{...}`, `\department{...}` |
+| Supervisors and affiliations | `\affiliation{key}{...}`, `\supervisor[keys]{...}`, `\supervisorLabel{...}` |
+| Examination committee | `\committeechair{...}`, `\committeemembers{...}`, `\committeesupervisors{...}` |
+| ISBN, NUR, legal deposit | `\setisbn{...}`, `\setnur{...}`, `\setlegaldepot{...}` |
+| Cover background image | `\coverAbstractImage{...}` |
+| Text on the back of the cover | `\coverBackText{...}` |
+| Plato PDFs instead of native pages | `\coverpdf{...}`, `\titlepagespdf{...}` |
+| Faculty icon and UGent logo | `\setFacultyLogo{...}`, `\setUGentLogo{...}` |
+| Corporate font | `\setUGentFont{...}` |
+
+### Class options
+
+Options are passed to `\documentclass[...]{ugent-thesis}`. All of them are enabled by default; prefix an option with `no` to disable it (for example `nocover`).
+
+| Option | Effect |
+|---|---|
+| `cover` | Generate the cover |
+| `titlepages` | Generate the title pages |
+| `outerpages` | Master switch for the generated cover and title pages |
+| `coverPrinterMargins` | Add printer margins around the cover |
+| `coverGuideLines` | Draw guide lines on the cover |
+
+Unknown options are passed on to the `book` class.
+
+### Logo file names
+
+By default the template looks for the files listed under [Logos](#logos-required-for-the-cover-and-title-pages). If yours have different names or locations, set them in `main.tex`:
+
+```latex
+\setFacultyLogo{ugent-thesis/Figures/my_faculty_icon.eps}
+\setUGentLogo{ugent-thesis/Figures/my_logo.eps}
+```
+
+The defaults live in `ugent-thesis/ugent-thesis-brand.sty`, and the class itself in `ugent-thesis/ugent-thesis.cls`.
+
+## Logos (required for the cover and title pages)
+
+For legal reasons, the UGent logo and faculty icon are not included in this repository. Download them from the [UGent styleguide](https://styleguide.ugent.be/basic-principles/logos-and-faculty-icons.html) and place these two files in `ugent-thesis/Figures/`:
+
+- `icon_UGent_EA_EN_CMYK_color.eps`, inside the [Faculty of Engineering and Architecture (EA) zip](https://styleguide.ugent.be/files/uploads/Faculteit%20Ingenieurswetenschappen%20en%20Architectuur%20(EA).zip)
+- `logo_UGent_EN_CMYK_color.eps`, inside the [UGent logo (EN) zip](https://styleguide.ugent.be/files/uploads/logo_UGent_EN.zip)
+
+The file names must match exactly, or set your own with `\setFacultyLogo{...}` and `\setUGentLogo{...}` (see [Configuration](#configuration)). If the links above no longer work, use the styleguide page.
+
 ## Font (required for the cover and title pages)
 
 For legal reasons, the **UGent Panno Text** font is not included. If you have access to the UGent intranet, download it from the [corporate design page](https://ugentbe.sharepoint.com/sites/intranet-communicatie/SitePages/en/corporate-design.aspx), then:

@@ -1,3 +1,8 @@
+# Licensed stuff not to be included
+ugent-thesis/Figures/
+Fonts/
+
+
 ## Core latex/pdflatex auxiliary files:
 *.aux
 *.lof
