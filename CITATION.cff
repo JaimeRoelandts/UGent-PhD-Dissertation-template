@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Citation is appreciated but not required."
+title: "UGent FEA PhD Dissertation Template (LaTeX)"
+authors:
+  - family-names: Roelandts
+    given-names: Jaime
+    orcid: "https://orcid.org/0000-0001-8937-6888"
+version: 1.0.0
+date-released: 2026-12-02
+license: MIT
+repository-code: "https://github.com/JaimeRoelandts/UGent-PhD-Dissertation-template"
+keywords: [latex, thesis-template, ugent, phd]
