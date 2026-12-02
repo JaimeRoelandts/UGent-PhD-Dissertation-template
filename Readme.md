@@ -12,7 +12,7 @@ A LaTeX template for PhD dissertations at **Ghent University (Universiteit Gent,
   <img src="docs/chapter.png" width="30%" alt="Example chapter page">
 </p>
 
-📄 [Example output (PDF)](docs/example.pdf) <!-- or link to the latest release -->
+📄 [Example output (PDF)](docs/example.pdf)
 
 ## Features
 
@@ -29,11 +29,11 @@ A LaTeX template for PhD dissertations at **Ghent University (Universiteit Gent,
 ## Getting started
 
 1. Click **Use this template** on GitHub, or [open it directly in Overleaf](https://www.overleaf.com/docs?snip_uri=https://github.com/JaimeRoelandts/UGent-PhD-Dissertation-template/archive/refs/heads/main.zip).
-2. Set the compiler to **LuaLaTeX** <!-- adjust if needed --> (Overleaf: Menu → Compiler).
+2. Set the compiler to **LuaLaTeX** (Overleaf: Menu → Compiler).
 3. Add the UGent font (see [Font](#font-required-for-the-cover-and-title-pages)).
 4. Add the UGent and Faculty logos (see [Logos](#logos-required-for-the-cover-and-title-pages)).
 5. Edit the metadata in `main.tex`: title, author, supervisors, committee and so on.
-6. Write your chapters in `Chapters/` and add references to `Misc/bibliography.bib` <!-- adjust paths if needed -->.
+6. Write your chapters in `Chapters/` and add references to `Misc/bibliography.bib`.
 7. Compile.
 
 ## Configuration
